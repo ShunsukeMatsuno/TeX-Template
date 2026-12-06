@@ -1,39 +1,40 @@
 #!/bin/sh
+set -eu
 
-# Determine the TeX Live local installation directory
-TEXMFHOME=$(kpsewhich -var-value=TEXMFLOCAL)
+# Resolve repository root so the script works from any working directory
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 
-# Remove trailing slashes from TEXMFHOME
-TEXMFHOME=$(echo "$TEXMFHOME" | sed 's:/*$::')
+if ! command -v kpsewhich >/dev/null 2>&1; then
+  echo "Error: kpsewhich not found. Is TeX Live installed and on PATH?" >&2
+  exit 1
+fi
 
-# Define target paths for style files, BibTeX style files, and images
-path_sty=$TEXMFHOME/tex/latex/local
-path_bst=$TEXMFHOME/bibtex/bst/local
-path_img=$TEXMFHOME/tex/latex/local/images
+# Default to TEXMFLOCAL; optionally pass a target dir (e.g. TEXMFHOME) as $1
+TEXMFLOCAL=$(kpsewhich -var-value=TEXMFLOCAL | tr -d '\r' | sed 's:/*$::')
+TARGET_DIR=${1-$TEXMFLOCAL}
+TARGET_DIR=$(printf '%s' "$TARGET_DIR" | sed 's:/*$::')
 
-# Ensure the target /images directory exists
-mkdir -p "$path_img"
+if [ -z "$TARGET_DIR" ]; then
+  echo "Error: could not determine target TeX directory." >&2
+  exit 1
+fi
 
-# Copy all .sty files from the paper directory
-cp ./paper/*.sty "$path_sty"
+path_sty="$TARGET_DIR/tex/latex/local"
+path_bst="$TARGET_DIR/bibtex/bst/local"
+path_img="$path_sty/images"
 
-# Copy the BibTeX style file from the paper directory
-cp ./paper/*.bst "$path_bst"
+mkdir -p "$path_sty" "$path_bst" "$path_img"
 
-# Copy the referee response style
-cp ./referee/*.sty "$path_sty"
+cp "$SCRIPT_DIR"/paper/*.sty "$path_sty/"
+cp "$SCRIPT_DIR"/referee/*.sty "$path_sty/"
+cp "$SCRIPT_DIR"/slide/*.sty "$path_sty/"
+cp "$SCRIPT_DIR"/biblatex/biblatex-aer.tex "$path_sty/"
+cp "$SCRIPT_DIR"/paper/*.bst "$path_bst/"
+cp "$SCRIPT_DIR"/images/*.png "$path_img/"
 
-# Copy all .sty files from the slide directory
-cp ./slide/*.sty "$path_sty"
+# Refresh TeX's filename database for TEXMFLOCAL (or any tree using ls-R)
+if [ "$TARGET_DIR" = "$TEXMFLOCAL" ] || [ -f "$TARGET_DIR/ls-R" ]; then
+  texhash "$TARGET_DIR"
+fi
 
-# Copy the biblatex configuration file
-cp ./biblatex/biblatex-aer.tex "$path_sty"
-
-# Copy the logo file to the images directory
-cp ./images/*.png "$path_img"
-
-# Update TeX's file database to recognize the new files
-texhash
-
-# Script finished
-echo "Installation complete. Copied files to $TEXMFHOME"
+echo "Installation complete. Copied files to $TARGET_DIR"
