@@ -26,27 +26,59 @@
 \newcommand{\RefName}{}
 \newcommand{\RefAbbr}{}
 \newcounter{commentcount}
-\setcounter{commentcount}{1}
-\newenvironment{refcomment}[1][\#\thecommentcount]{
-  \subsection{\RefAbbr \ #1}
-  \addtocounter{commentcount}{1}
-  \begin{commentbox}\color{darkgray}
-}{
-  \end{commentbox}
+
+\makeatletter
+% Helper to build the subsection heading cleanly for both body text and PDF bookmarks
+\newcommand{\@refcommentheading}[2]{%
+  % #1 = comment number/label, #2 = optional title
+  \expandafter\IfBlankTF\expandafter{\RefAbbr}{%
+    \IfBlankTF{#2}{\subsection{\##1.}}{\subsection{\##1. #2}}%
+  }{%
+    \IfBlankTF{#2}{\subsection{\RefAbbr\ \##1.}}{\subsection{\RefAbbr\ \##1. #2}}%
+  }%
 }
 
-\newenvironment{refcomment*}{
-  \begin{commentbox}\color{darkgray}
-}{
-  \end{commentbox}
+% Usage:
+%   \begin{refcomment}                -> R1 #n.
+%   \begin{refcomment}[Title]         -> R1 #n. Title
+%   \begin{refcomment}(m)             -> R1 #m.
+%   \begin{refcomment}(m)[Title]      -> R1 #m. Title
+% Using !D(){} !O{} prevents leading (...) or [...] in the body from being parsed as arguments.
+\NewDocumentEnvironment{refcomment}{ !D(){} !O{} }{%
+  \IfBlankTF{#1}{%
+    \stepcounter{commentcount}%
+    \expanded{\noexpand\@refcommentheading{\thecommentcount}}{#2}%
+  }{%
+    \@refcommentheading{#1}{#2}%
+  }%
+  \begin{commentbox}\color{darkgray}%
+}{%
+  \end{commentbox}%
 }
+
+% Unnumbered comment box:
+%   \begin{refcomment*}               -> no subsection heading
+%   \begin{refcomment*}[Title]        -> R1 Title (unnumbered heading)
+\NewDocumentEnvironment{refcomment*}{ !O{} }{%
+  \IfBlankF{#1}{%
+    \expandafter\IfBlankTF\expandafter{\RefAbbr}{%
+      \subsection{#1}%
+    }{%
+      \subsection{\RefAbbr\ #1}%
+    }%
+  }%
+  \begin{commentbox}\color{darkgray}%
+}{%
+  \end{commentbox}%
+}
+\makeatother
 
 % Reset counter and create section
 \newcommand{\NewRef}[2]{
     \renewcommand{\RefName}{#1}
     \renewcommand{\RefAbbr}{#2}
     \section{Responses to \RefName}
-    \setcounter{commentcount}{1}
+    \setcounter{commentcount}{0}
 }
 
 % Styling sections

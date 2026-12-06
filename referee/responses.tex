@@ -50,6 +50,14 @@ Response.
 \vspace*{\bigskipamount}\NewRef{Referee 1}{R1}
 % ------------------------------------------------------------------------------
 
+% Unnumbered comment with a title (does not advance the counter): "R1 Strengths"
+\begin{refcomment*}[Strengths]
+  Use \texttt{refcomment*} with an optional title for unnumbered headings such as general remarks or strengths.
+\end{refcomment*}
+
+Response.
+
+% Auto-numbered comment: "R1 #1."
 \begin{refcomment}
   Full text of the referee's comment. It will automatically create a \texttt{\textbackslash subsection} with the comment number.
   
@@ -59,37 +67,43 @@ Response.
 Response.
 \lipsum[3-4]
 
-\begin{refcomment}
-  Comment 
+% Auto-numbered comment with title: "R1 #2. Contribution"
+\begin{refcomment}[Contribution]
+  Adding an optional title shows \texttt{R1 \#2. Contribution}.
 \end{refcomment}
 
-Response
+Response.
 
+% Unnumbered comment box (no subsection heading)
 \begin{refcomment*}
-  Comment 
+  Unnumbered follow-up quote without a subsection heading.
 \end{refcomment*}
 
 % ------------------------------------------------------------------------------
 \vspace*{\bigskipamount}\NewRef{Referee 2}{R2}
 % ------------------------------------------------------------------------------
 
-\begin{refcomment}[Comment 1a]
-  You can use manual labels as an optional argument by 
+% Hardcoded comment number with title: "R2 #1a. Identification"
+% (Does not advance the automatic counter. When matching a referee's numbered list, use explicit labels throughout that list.)
+\begin{refcomment}(1a)[Identification]
+  Pass a parenthesized label first to hardcode the referee's own numbering:
   \begin{verbatim}
-    \begin{refcomment}[Comment 1a] ... \end{refcomment}
+    \begin{refcomment}(1a)[Identification] ... \end{refcomment}
   \end{verbatim}
 \end{refcomment}
-Response
+Response.
 
-\begin{refcomment}[Comment 1b]
-  Comment 
+% Hardcoded comment number without title: "R2 #1b."
+\begin{refcomment}(1b)
+  Omit the bracketed title to hardcode just the number.
 \end{refcomment}
-Response
+Response.
 
+% Auto-numbered comments still count independently: "R2 #1."
 \begin{refcomment}
-  Comment 
+  (1) Leading parentheses or brackets on a new line stay in the comment text rather than being parsed as arguments.
 \end{refcomment}
-Response
+Response.
 
 
 % ------------------------------------------------------------------------------
@@ -97,9 +111,16 @@ Response
 \section*{How to use this template}
 % ------------------------------------------------------------------------------
 
-Use \texttt{\textbackslash NewRef\{Name\}\{Abbreviation\}} to start each editor or referee section. The \texttt{Name} appears in the section heading, and the \texttt{Abbreviation} labels numbered comments.
+Use \texttt{\textbackslash NewRef\{Name\}\{Abbreviation\}} to start each editor or referee section. The \texttt{Name} appears in the section heading, and the \texttt{Abbreviation} prefixes each comment heading.
 
-Write comments with \texttt{\textbackslash begin\{refcomment\} ... \textbackslash end\{refcomment\}}. Comments are numbered automatically; use an optional argument, such as \texttt{\textbackslash begin\{refcomment\}[Comment 1a]}, to set a manual label. Use \texttt{refcomment*} for an unnumbered comment box. Responses should follow the comment block.
+Write comments with \texttt{refcomment} or \texttt{refcomment*}, followed by your response:
+\begin{itemize}
+  \item \texttt{\textbackslash begin\{refcomment\}} $\to$ \texttt{R1 \#1.} (auto-numbered)
+  \item \texttt{\textbackslash begin\{refcomment\}[Title]} $\to$ \texttt{R1 \#2. Title}
+  \item \texttt{\textbackslash begin\{refcomment\}(1a)} $\to$ \texttt{R1 \#1a.} (hardcoded number; counter unchanged)
+  \item \texttt{\textbackslash begin\{refcomment\}(1a)[Title]} $\to$ \texttt{R1 \#1a. Title}
+  \item \texttt{\textbackslash begin\{refcomment*\}} / \texttt{\textbackslash begin\{refcomment*\}[Title]} $\to$ unnumbered box / \texttt{R1 Title}
+\end{itemize}
 
 
 \end{document}
