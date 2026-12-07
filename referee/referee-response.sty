@@ -94,3 +94,19 @@
   {}
   {0em}
   {#1}
+
+% Styling description lists (e.g., Summary of Revisions)
+\makeatletter
+\newcommand{\@refdesclabel}[1]{\IfBlankF{#1}{#1\@addpunct{.}}}
+\setlist[description]{
+  style=unboxed,
+  leftmargin=1.5em,
+  labelindent=0pt,
+  listparindent=0pt,
+  labelsep=0.45em,
+  topsep=8pt,
+  itemsep=6pt,
+  parsep=3pt,
+  font=\normalfont\bfseries\@refdesclabel
+}
+\makeatother
