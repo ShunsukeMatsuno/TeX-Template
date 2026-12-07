@@ -17,8 +17,10 @@
 
 \tcbuselibrary{breakable, skins}
 \newtcolorbox{commentbox}{
-  blanker, breakable, 
-  left=1em, top = 0.5em, bottom = 0.5em,
+  blanker, breakable,
+  left=1em, top=0.5em, bottom=0.5em,
+  colupper=darkgray,
+  fontupper=\setstretch{1},
   before upper={\parindent0.5in\noindent},
   borderline west={2pt}{0pt}{lightgray}
 }
@@ -51,7 +53,7 @@
   }{%
     \@refcommentheading{#1}{#2}%
   }%
-  \begin{commentbox}\color{darkgray}%
+  \begin{commentbox}%
 }{%
   \end{commentbox}%
 }
@@ -67,7 +69,7 @@
       \subsection{\RefAbbr\ #1}%
     }%
   }%
-  \begin{commentbox}\color{darkgray}%
+  \begin{commentbox}%
 }{%
   \end{commentbox}%
 }

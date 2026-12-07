@@ -38,7 +38,7 @@
 \newif\if@doubleoption\@doubleoptionfalse
 \DeclareOption{onehalf}{\@onehalfoptiontrue}
 \DeclareOption{double}{\@doubleoptiontrue}
-\DeclareOption*{\OptionNotUsed}
+\DeclareOption*{\PackageWarning{\@currname}{Unknown option `\CurrentOption'}}
 
 \ProcessOptions\relax
 
