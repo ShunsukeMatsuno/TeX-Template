@@ -41,8 +41,16 @@ We believe these revisions have significantly improved the manuscript. In this r
   \lipsum[1-2]
 \end{refcomment}
 
-Response.
-\lipsum[2]
+Response. In the revised manuscript, I now clarify this point in the Introduction:
+\begin{revquote}[Introduction, p.~3]
+  Use \texttt{revquote} to quote revised manuscript text in single-spaced italics. An optional bracketed argument prints a subtle location label above the excerpt.
+
+  Subsequent paragraphs inside \texttt{revquote} are indented so multi-paragraph excerpts remain clearly structured.
+\end{revquote}
+You can also omit the optional label for a plain quoted excerpt:
+\begin{revquote}
+  \lipsum[2]
+\end{revquote}
 
 
 
@@ -120,6 +128,12 @@ Write comments with \texttt{refcomment} or \texttt{refcomment*}, followed by you
   \item \texttt{\textbackslash begin\{refcomment\}(1a)} $\to$ \texttt{R1 \#1a.} (hardcoded number; counter unchanged)
   \item \texttt{\textbackslash begin\{refcomment\}(1a)[Title]} $\to$ \texttt{R1 \#1a. Title}
   \item \texttt{\textbackslash begin\{refcomment*\}} / \texttt{\textbackslash begin\{refcomment*\}[Title]} $\to$ unnumbered box / \texttt{R1 Title}
+\end{itemize}
+
+Quote revised manuscript passages with \texttt{revquote}:
+\begin{itemize}
+  \item \texttt{\textbackslash begin\{revquote\}} $\to$ indented, single-spaced italic block
+  \item \texttt{\textbackslash begin\{revquote\}[Location]} $\to$ adds a location header (e.g., \texttt{Introduction, p.\textasciitilde 3})
 \end{itemize}
 
 
